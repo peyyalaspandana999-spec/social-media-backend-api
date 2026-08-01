@@ -1,0 +1,189 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class User {
+    int id;
+    String name;
+    String email;
+
+    User(int id, String name, String email) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+    }
+
+    void display() {
+        System.out.println("----------------------");
+        System.out.println("User ID : " + id);
+        System.out.println("Name    : " + name);
+        System.out.println("Email   : " + email);
+    }
+}
+
+class Post {
+    int id;
+    String username;
+    String content;
+    int likes;
+    ArrayList<String> comments;
+
+    Post(int id, String username, String content) {
+        this.id = id;
+        this.username = username;
+        this.content = content;
+        this.likes = 0;
+        this.comments = new ArrayList<>();
+    }
+
+    void display() {
+        System.out.println("----------------------");
+        System.out.println("Post ID : " + id);
+        System.out.println("User    : " + username);
+        System.out.println("Post    : " + content);
+        System.out.println("Likes   : " + likes);
+        System.out.println("Comments:");
+
+        for (String comment : comments) {
+            System.out.println("- " + comment);
+        }
+    }
+}
+
+public class SocialMediaBackendAPI {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<User> users = new ArrayList<>();
+        ArrayList<Post> posts = new ArrayList<>();
+
+        while (true) {
+
+            System.out.println("\n===== Social Media Backend API =====");
+            System.out.println("1. Register User");
+            System.out.println("2. View Users");
+            System.out.println("3. Create Post");
+            System.out.println("4. View Posts");
+            System.out.println("5. Like Post");
+            System.out.println("6. Add Comment");
+            System.out.println("7. Exit");
+
+            System.out.print("Enter Choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter User ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Email: ");
+                    String email = sc.nextLine();
+
+                    users.add(new User(id, name, email));
+
+                    System.out.println("User Registered Successfully!");
+                    break;
+
+
+                case 2:
+                    if (users.isEmpty()) {
+                        System.out.println("No Users Found");
+                    } else {
+                        for (User u : users) {
+                            u.display();
+                        }
+                    }
+                    break;
+
+
+                case 3:
+                    System.out.print("Enter Username: ");
+                    String username = sc.nextLine();
+
+                    System.out.print("Enter Post Content: ");
+                    String content = sc.nextLine();
+
+                    int postId = posts.size() + 1;
+
+                    posts.add(new Post(postId, username, content));
+
+                    System.out.println("Post Created Successfully!");
+                    break;
+
+
+                case 4:
+                    if (posts.isEmpty()) {
+                        System.out.println("No Posts Available");
+                    } else {
+                        for (Post p : posts) {
+                            p.display();
+                        }
+                    }
+                    break;
+
+
+                case 5:
+                    System.out.print("Enter Post ID: ");
+                    int likeId = sc.nextInt();
+
+                    boolean liked = false;
+
+                    for (Post p : posts) {
+                        if (p.id == likeId) {
+                            p.likes++;
+                            liked = true;
+                            System.out.println("Post Liked!");
+                            break;
+                        }
+                    }
+
+                    if (!liked)
+                        System.out.println("Post Not Found");
+
+                    break;
+
+
+                case 6:
+                    System.out.print("Enter Post ID: ");
+                    int commentId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Comment: ");
+                    String comment = sc.nextLine();
+
+                    boolean commented = false;
+
+                    for (Post p : posts) {
+                        if (p.id == commentId) {
+                            p.comments.add(comment);
+                            commented = true;
+                            System.out.println("Comment Added!");
+                            break;
+                        }
+                    }
+
+                    if (!commented)
+                        System.out.println("Post Not Found");
+
+                    break;
+
+
+                case 7:
+                    System.out.println("Thank You!");
+                    sc.close();
+                    System.exit(0);
+
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}
